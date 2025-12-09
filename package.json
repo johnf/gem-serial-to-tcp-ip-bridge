@@ -1,0 +1,30 @@
+{
+  "name": "gem_serial_to_ip",
+  "version": "1.0.0",
+  "description": "GreenEye Monitor Serial to TCP/IP Bridge",
+  "type": "module",
+  "scripts": {
+    "start": "node src/index.mts",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "@serialport/bindings-cpp"
+    ]
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.24.0+sha512.01ff8ae71b4419903b65c60fb2dc9d34cf8bb6e06d03bde112ef38f7a34d6904c424ba66bea5cdcf12890230bf39f9580473140ed9c946fef328b6e5238a345a",
+  "devDependencies": {
+    "@biomejs/biome": "^2.3.8",
+    "@types/node": "^24.10.1",
+    "typescript": "^5.9.3"
+  },
+  "dependencies": {
+    "@serialport/parser-inter-byte-timeout": "^13.0.0",
+    "@serialport/parser-packet-length": "^13.0.0",
+    "serialport": "^13.0.0"
+  }
+}
