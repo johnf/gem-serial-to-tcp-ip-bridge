@@ -2,10 +2,10 @@ import { createConnection } from 'node:net';
 import { SerialPort } from 'serialport';
 import { GemBin32Net } from './parser.mts';
 
-const SERIAL_PORT = '/dev/ttyUSB0';
-const BAUD_RATE = 115200;
-const TCP_HOST = 'homeassistant.local';
-const TCP_PORT = 8000;
+const SERIAL_PORT = process.env.SERIAL_PORT ?? '/dev/ttyUSB0';
+const BAUD_RATE = Number(process.env.BAUD_RATE) || 115200;
+const TCP_HOST = process.env.TCP_HOST ?? 'homeassistant.local';
+const TCP_PORT = Number(process.env.TCP_PORT) || 8000;
 
 const serialPort = new SerialPort({
   path: SERIAL_PORT,
