@@ -1,0 +1,11 @@
+node_modules/
+.git/
+.gitignore
+*.md
+.env
+.env.*
+.vscode/
+.idea/
+*.log
+biome.json
+tsconfig.json
