@@ -29,7 +29,7 @@ export class GemBin32Net extends Transform {
 
   _transform(chunk: Buffer, _encoding: BufferEncoding, cb: TransformCallback) {
     for (let ndx = 0; ndx < chunk.length; ndx++) {
-      const byte = chunk[ndx];
+      const byte = chunk[ndx] as number;
       if (this.start === true) {
         this.buffer = Buffer.concat([this.buffer, Buffer.from([byte])]);
         if (this.buffer.length === this.packet_length) {
