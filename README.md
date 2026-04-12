@@ -16,8 +16,6 @@ docker run -d \
   ghcr.io/johnf/gem-serial-to-tcp-ip-bridge:latest
 ```
 
-Replace `OWNER` with your GitHub username or organisation.
-
 ## Configuration
 
 All configuration is done via environment variables:
@@ -65,6 +63,9 @@ pnpm install
 
 # Run the application
 pnpm start
+
+# Lint (Biome + TypeScript + Knip)
+pnpm run lint
 ```
 
 ### Build Docker Image Locally

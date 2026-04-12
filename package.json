@@ -7,12 +7,16 @@
     "start": "node src/index.mts",
     "lint:biome": "biome check .",
     "lint:types": "tsc",
-    "lint": "npm run lint:biome && npm run lint:types"
+    "lint:knip": "knip",
+    "lint": "pnpm run lint:biome && pnpm run lint:types && pnpm run lint:knip"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
       "@serialport/bindings-cpp"
     ]
+  },
+  "engines": {
+    "node": ">=24"
   },
   "keywords": [],
   "author": "",
@@ -21,11 +25,11 @@
   "devDependencies": {
     "@biomejs/biome": "^2.4.11",
     "@types/node": "^24.12.2",
+    "knip": "^6.4.0",
     "typescript": "^6.0.2"
   },
   "dependencies": {
-    "@serialport/parser-inter-byte-timeout": "^13.0.0",
-    "@serialport/parser-packet-length": "^13.0.0",
-    "serialport": "^13.0.0"
+    "serialport": "^13.0.0",
+    "zod": "^4.3.6"
   }
 }

@@ -5,25 +5,25 @@ export class GemBin32Net extends Transform {
   private offset: number;
   private start: boolean;
   private readonly delimiter: Buffer;
-  private readonly packet_length: number;
+  private readonly packetLength: number;
 
   constructor() {
     super();
 
     this.delimiter = Buffer.from([0xfe, 0xff, 0x07]);
-    this.packet_length = 429;
+    this.packetLength = 429;
 
-    this.buffer = Buffer.alloc(this.packet_length);
+    this.buffer = Buffer.alloc(this.packetLength);
     this.offset = 0;
     this.start = false;
   }
 
-  _transform(chunk: Buffer, _encoding: BufferEncoding, cb: TransformCallback) {
+  override _transform(chunk: Buffer, _encoding: BufferEncoding, cb: TransformCallback) {
     for (let ndx = 0; ndx < chunk.length; ndx++) {
       const byte = chunk[ndx] as number;
       if (this.start) {
         this.buffer[this.offset++] = byte;
-        if (this.offset === this.packet_length) {
+        if (this.offset === this.packetLength) {
           this.push(Buffer.from(this.buffer));
           this.offset = 0;
           this.start = false;
@@ -31,16 +31,11 @@ export class GemBin32Net extends Transform {
       } else {
         this.buffer[this.offset++] = byte;
         if (this.offset === this.delimiter.length) {
-          if (
-            this.buffer
-              .subarray(0, this.delimiter.length)
-              .equals(this.delimiter)
-          ) {
+          if (this.buffer.subarray(0, this.delimiter.length).equals(this.delimiter)) {
             this.start = true;
           } else {
-            // Shift delimiter window left by one byte
-            this.buffer[0] = this.buffer[1] as number;
-            this.buffer[1] = this.buffer[2] as number;
+            // Delimiter bytes may overlap; retain the tail in case it starts a valid delimiter
+            this.buffer.copyWithin(0, 1, this.delimiter.length);
             this.offset = this.delimiter.length - 1;
           }
         }
@@ -50,11 +45,11 @@ export class GemBin32Net extends Transform {
     cb();
   }
 
-  _flush(cb: TransformCallback) {
+  override _flush(cb: TransformCallback) {
     if (this.offset > 0) {
-      this.push(Buffer.from(this.buffer.subarray(0, this.offset)));
+      console.warn(`Discarding incomplete packet (${this.offset}/${this.packetLength} bytes)`);
+      this.offset = 0;
     }
-    this.offset = 0;
     cb();
   }
 }
