@@ -19,7 +19,7 @@ importers:
         specifier: ^2.4.11
         version: 2.4.11
       '@types/node':
-        specifier: ^24.12.2
+        specifier: ^24
         version: 24.12.2
       knip:
         specifier: ^6.4.0
