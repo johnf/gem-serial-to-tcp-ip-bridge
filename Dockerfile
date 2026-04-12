@@ -1,4 +1,4 @@
-FROM node:22-alpine AS builder
+FROM node:24-alpine AS builder
 
 RUN apk add --no-cache python3 make g++ linux-headers
 
@@ -12,9 +12,7 @@ RUN pnpm install --frozen-lockfile
 
 COPY src/ ./src/
 
-FROM node:22-alpine
-
-#RUN corepack enable && corepack prepare pnpm@latest --activate
+FROM node:24-alpine
 
 WORKDIR /app
 
