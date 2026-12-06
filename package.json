@@ -5,6 +5,9 @@
   "type": "module",
   "scripts": {
     "start": "node src/index.mts",
+    "gem:cmd": "node src/tools/gem-cmd.mts",
+    "gem:read": "node src/tools/gem-read.mts",
+    "gem:listen": "node src/tools/gem-listen.mts",
     "lint:biome": "biome check .",
     "lint:types": "tsc",
     "lint:knip": "knip",

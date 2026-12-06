@@ -42,6 +42,28 @@ services:
       - TCP_PORT=8000
 ```
 
+## Reading and Changing GEM Settings
+
+The image includes tools that talk to the GEM over the same serial port, so the bridge must be stopped while they run. Each pauses the GEM's
+packet output (`SYSOFF`), runs, then resumes it (`SYS_ON`, retried until the GEM answers `_ON`).
+
+```bash
+docker stop gem-bridge
+docker run --rm --device /dev/ttyUSB0 ghcr.io/johnf/gem-serial-to-tcp-ip-bridge:latest node src/tools/gem-cmd.mts RQSPH08 C08PHC RQSPH08
+docker start gem-bridge
+```
+
+| Tool | Does |
+|------|------|
+| `src/tools/gem-cmd.mts <CMD>...` | Sends each command (without the `^^^` prefix) and prints the reply |
+| `src/tools/gem-read.mts` | Prints every channel's phase, the PT setting, channel option bytes and all settings |
+| `src/tools/gem-listen.mts` | Listens for packets for 6 s and resends `SYS_ON` if there are none |
+
+Useful commands: `RQSPHnn` reads channel nn's phase, `CnnPHA` / `CnnPHB` / `CnnPHC` sets it, and `RQSALL` dumps all settings. Settings
+persist across power cycles. Avoid `SYSBD1` (changes the baud rate), `SYSFP`, `SYSCLC`, `SYSRBC` and `SYSRBE`.
+
+`SERIAL_PORT` and `BAUD_RATE` apply as for the bridge.
+
 ## Hardware Requirements
 
 - A GreenEye Monitor device connected via USB serial adapter
